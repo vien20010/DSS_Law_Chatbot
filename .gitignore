@@ -42,6 +42,7 @@ data/*.csv
 !data/mock_law.csv
 !data/eval_qa.json
 !data/eval_results.csv
+!data/dataset_luat_lao_dong.csv
 *.log
 
 # IDEs
