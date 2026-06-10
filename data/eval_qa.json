@@ -1,0 +1,22 @@
+[
+    {
+        "question": "Nghỉ phép năm được quy định cụ thể như thế nào đối với người làm công việc nặng nhọc, độc hại?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, người làm công việc nặng nhọc, độc hại, nguy hiểm được nghỉ hàng năm 14 ngày làm việc. Nếu làm việc ở vùng có phụ cấp khu vực từ 0,70 trở lên thì được nghỉ 16 ngày làm việc."
+    },
+    {
+        "question": "Mức phụ cấp thâm niên ưu đãi đối với cán bộ hoạt động cách mạng trước năm 1945 từ tháng 10 năm 1988 là bao nhiêu?",
+        "ground_truth": "Theo Quyết định số 276/CT, mức phụ cấp thâm niên ưu đãi đối với cán bộ hoạt động cách mạng trước năm 1945 từ tháng 10 năm 1988 được nâng từ 20 đồng/tháng lên 30 đồng/tháng."
+    },
+    {
+        "question": "Thân nhân liệt sĩ già yếu cô đơn không nơi nương tựa hàng tháng được hưởng mức sinh hoạt phí như thế nào?",
+        "ground_truth": "Theo Quyết định số 303-HĐBT, thân nhân liệt sĩ già yếu cô đơn không nơi nương tựa hàng tháng được hưởng mức sinh hoạt phí nuôi dưỡng tương ứng với giá trị 45kg gạo theo giá địa phương."
+    },
+    {
+        "question": "Cách tính ngày nghỉ hàng năm được tăng thêm theo thâm niên làm việc là gì?",
+        "ground_truth": "Người lao động cứ có 5 năm làm việc cho một người sử dụng lao động hoặc một doanh nghiệp thì được tính nghỉ thêm 1 ngày làm việc được hưởng nguyên lương. (Dưới 5 năm: tiêu chuẩn; 5-10 năm: +1 ngày; 10-15 năm: +2 ngày...)"
+    },
+    {
+        "question": "Quý I năm 1992 Chính phủ đã dành bao nhiêu tiền để trợ cấp đột xuất cho công nhân viên chức và lực lượng vũ trang?",
+        "ground_truth": "Theo Điều 4 Quyết định 58-CT, Quý I năm 1992 đã dành khoản quỹ bằng 10 tỷ đồng để trợ cấp đột xuất đối với công nhân, viên chức, lực lượng vũ trang, người nghỉ hưu và một số đối tượng chính sách xã hội có nhiều khó khăn."
+    }
+]

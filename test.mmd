@@ -1,0 +1,38 @@
+graph TD
+    %% Tương tác người dùng
+    User[Người dùng] -->|Câu hỏi ngôn ngữ tự nhiên| UI
+
+    %% Khu vực của T3: Frontend & QA
+    subgraph Zone_T3 [Thành viên 3: UI Frontend & Evaluation]
+        UI[Giao diện Streamlit<br>Nhận Input & Hiển thị]
+        Eval[RAGAS Framework<br>Chấm điểm tự động]
+    end
+
+    UI -->|Gửi Query| Agent
+
+    %% Khu vực của T2: Não bộ & Công cụ Web
+    subgraph Zone_T2 [Thành viên 2: Agentic Workflow - LlamaIndex]
+        Agent[ReAct Agent<br>LLM Suy luận & Điều phối]
+        WebTool((Tool: DuckDuckGo API<br>Tool: Web Scraper))
+        OutputJSON[JSON Output<br>Khuyến nghị + Luật + Link]
+
+        Agent <-->|Gọi Tools tìm Án lệ/Báo chí| WebTool
+        Agent -->|Tổng hợp chéo| OutputJSON
+    end
+
+    %% Khu vực của T1 (Sếp): Data & Retrieval
+    subgraph Zone_T1 [Thành viên 1: Data Pipeline & Retrieval - LlamaIndex]
+        Raw[Dataset th1nhng0<br>176K văn bản] --> ETL[Hard-filter & HTML Chunking]
+        ETL --> VDB[(Vector Database<br>483 VB Luật LĐ)]
+        
+        VDB --> CoreRetriever[Thuật toán Truy xuất:<br>Hybrid Search + Reranker]
+        CoreRetriever -->|Đóng gói thành Tool| Tool1[QueryEngineTool<br>Trả về top 3 Điều luật]
+    end
+
+    %% Giao tiếp chéo giữa các thành viên (API Contracts)
+    Agent <-->|Agent gọi Tool của T1| Tool1
+    OutputJSON -->|Trả file JSON chuẩn cho T3| UI
+    
+    %% QA đo lường
+    Eval -.->|Đo lường Hit Rate/MRR| CoreRetriever
+    Eval -.->|Đo lường Faithfulness/Relevance| Agent
