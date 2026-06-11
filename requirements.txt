@@ -1,4 +1,5 @@
 llama-index
+llama-index-llms-openai-like
 llama-index-llms-google-genai
 llama-index-embeddings-google-genai
 streamlit
@@ -16,4 +17,4 @@ nest_asyncio
 ragas
 langchain-google-genai
 langchain-community
-
+ddgs

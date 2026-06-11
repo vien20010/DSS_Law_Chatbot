@@ -4,7 +4,7 @@ import os
 
 # Add src to Python path so we can import our modules
 sys.path.append(os.path.abspath("."))
-from src.agent.legal_agent import load_agent
+from agent.backup.legal_agent import load_agent
 
 @st.cache_resource
 def load_legal_agent():
