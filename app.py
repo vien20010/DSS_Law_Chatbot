@@ -1,10 +1,19 @@
 import streamlit as st
 import sys
 import os
+import re
 
 # Add src to Python path so we can import our modules
 sys.path.append(os.path.abspath("."))
-from agent.backup.legal_agent import load_agent
+from src.agent.legal_agent import load_agent
+
+# Clean up assistant response by removing any leading "assistant:" prefix and extra whitespace
+def clean_assistant_response(text) -> str:
+    if text is None:
+        return ""
+    if not isinstance(text, str):
+        text = str(text)
+    return re.sub(r"^\s*assistant\s*:\s*", "", text, flags=re.IGNORECASE).strip()
 
 @st.cache_resource
 def load_legal_agent():
@@ -48,7 +57,8 @@ def main():
                 with st.spinner('Agent đang suy nghĩ và truy vấn thông tin...'):
                     # Query the Agent
                     response = agent_wrapper.chat(prompt)
-                    response_text = response.response
+                    raw_response_text = getattr(response, "response", response)
+                    response_text = clean_assistant_response(raw_response_text)
                     st.markdown(response_text)
                     
                     # Display tool sources/thoughts if any
