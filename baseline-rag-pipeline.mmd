@@ -1,0 +1,95 @@
+flowchart TD
+    %% DSS Law Chatbot: ingestion + runtime RAG/agent pipeline
+
+    subgraph OFFLINE["Offline indexing step - run manually"]
+        A["data/mock_law.csv<br/>Legal source CSV"]
+        B["ingest_data.py<br/>ingest_mock_data()"]
+        C["parse_html_to_chunks(html_content)<br/>HTML to plain text, split by Dieu/article"]
+        D["TextNode objects<br/>chunk text + legal metadata"]
+        E["GoogleGenAIEmbedding<br/>gemini-embedding-001"]
+        F["VectorStoreIndex(..., show_progress=True)<br/>Embed and index chunks"]
+        G[("ChromaDB<br/>./vector_db<br/>collection: vietnamese_labor_law")]
+
+        A --> B
+        B --> C
+        C --> D
+        D --> F
+        E --> F
+        F --> G
+    end
+
+    subgraph RUNTIME_SETUP["Runtime setup - when Streamlit loads"]
+        H["app.py<br/>load_legal_agent()"]
+        I["legal_agent.py<br/>load_agent()"]
+        J["LegalAgent.__init__()"]
+        K["baseline_rag.py<br/>LegalRAG.__init__()"]
+        L["Settings.llm = GoogleGenAI<br/>Settings.embed_model = GoogleGenAIEmbedding"]
+        M["PersistentClient(path='./vector_db')<br/>get_collection('vietnamese_labor_law')"]
+        N["VectorStoreIndex.from_vector_store(...)"]
+        O["query_engine = index.as_query_engine(similarity_top_k=3)"]
+        P["QueryEngineTool<br/>name: vietnamese_labor_law_db"]
+        Q["FunctionTool.from_defaults(search_web)<br/>DuckDuckGo/Tuoi Tre search"]
+        R["FunctionTool.from_defaults(scrape_web_page)<br/>Fetch and parse article page"]
+        S["LegalAgent._init_async()"]
+        T{"LEGAL_AGENT env"}
+        U["GoogleGenAI<br/>gemini-3.1-flash-lite"]
+        V["OpenAILike<br/>OPENAI_LIKE_MODEL/API_BASE/API_KEY"]
+        W["ReActAgent<br/>tools: law DB + web search + scraper<br/>system_prompt: required 3-block answer"]
+        X["Context(self.agent)<br/>stateful chat history"]
+
+        H --> I --> J
+        J --> K
+        K --> L
+        K --> M
+        G -. "must already exist" .-> M
+        M --> N --> O --> P
+        J --> Q
+        J --> R
+        J --> S
+        S --> T
+        T -- "GoogleGenAI" --> U
+        T -- "default/OpenAILike" --> V
+        P --> W
+        Q --> W
+        R --> W
+        U --> W
+        V --> W
+        W --> X
+    end
+
+    subgraph USER_FLOW["Runtime query flow - each user question"]
+        Y["User question<br/>st.chat_input(...)"]
+        Z["agent_wrapper.chat(prompt)"]
+        AA["LegalAgent.chat()<br/>run coroutine in dedicated event loop"]
+        AB["LegalAgent._chat_async()<br/>self.agent.run(user_message, ctx=self.ctx)"]
+        AC["ReActAgent reasoning loop"]
+        AD["Tool call: vietnamese_labor_law_db"]
+        AE["LegalRAG query_engine<br/>embed question, retrieve top_k=3 chunks"]
+        AF["Optional tool call: search_web(query)<br/>find related real-world news"]
+        AG["Optional tool call: scrape_web_page(url)<br/>read selected article"]
+        AH["Final response<br/>Legal Basis + Recommendation + Verification"]
+        AI["app.py<br/>clean_assistant_response(...)"]
+        AJ["st.markdown(response_text)<br/>display in chat UI"]
+
+        Y --> Z --> AA --> AB --> AC
+        AC --> AD --> AE
+        AE --> AC
+        AC --> AF
+        AF --> AC
+        AC --> AG
+        AG --> AC
+        AC --> AH --> AI --> AJ
+    end
+
+    O -. "wrapped as tool" .-> AD
+    W -. "used by" .-> AC
+
+    classDef storage fill:#f7f7f7,stroke:#555,stroke-width:1px;
+    classDef code fill:#eef6ff,stroke:#2d6cdf,stroke-width:1px;
+    classDef llm fill:#fff4e5,stroke:#c77700,stroke-width:1px;
+    classDef ui fill:#ecfff3,stroke:#178a45,stroke-width:1px;
+
+    class G storage;
+    class B,C,K,J,S,AA,AB,AI code;
+    class E,L,U,V,W llm;
+    class H,Y,AJ ui;
