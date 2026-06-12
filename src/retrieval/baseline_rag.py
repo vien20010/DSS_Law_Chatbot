@@ -1,8 +1,18 @@
 import os
+import warnings
+
+# Gracefully handle nest_asyncio — Streamlit uses uvloop which can't be patched
+try:
+    import nest_asyncio
+    nest_asyncio.apply()
+except (ValueError, RuntimeError, ImportError):
+    warnings.warn(
+        "nest_asyncio not applied (expected under Streamlit/uvloop)", stacklevel=2)
+
 import chromadb
 from dotenv import load_dotenv
 
-from llama_index.core import VectorStoreIndex, StorageContext
+from llama_index.core import VectorStoreIndex
 from llama_index.vector_stores.chroma import ChromaVectorStore
 from llama_index.embeddings.google_genai import GoogleGenAIEmbedding
 from llama_index.llms.google_genai import GoogleGenAI
@@ -11,49 +21,50 @@ from llama_index.core import Settings
 # Load environment variables
 load_dotenv()
 
+
 class LegalRAG:
     def __init__(self):
         print("Initializing LegalRAG...")
-        
+
         # Configure global settings
         # We use gemini-3.1-flash-lite as a fast, reliable free-tier model to avoid 404/503 errors
         llm = GoogleGenAI(model="gemini-3.1-flash-lite")
         # We use gemini-embedding-001 for retrieval
         embed_model = GoogleGenAIEmbedding(model_name="gemini-embedding-001")
-        
+
         Settings.llm = llm
         Settings.embed_model = embed_model
-        
+
         # Load ChromaDB
         db_path = "./vector_db"
         if not os.path.exists(db_path):
-            raise FileNotFoundError(f"Vector DB not found at {db_path}. Please run ingest_data.py first.")
-            
+            raise FileNotFoundError(
+                f"Vector DB not found at {db_path}. Please run ingest_data.py first.")
+
         db = chromadb.PersistentClient(path=db_path)
         chroma_collection = db.get_collection("vietnamese_labor_law")
-        
+
         # Set up VectorStoreIndex
         vector_store = ChromaVectorStore(chroma_collection=chroma_collection)
-        storage_context = StorageContext.from_defaults(vector_store=vector_store)
-        
+
         # Load index
         self.index = VectorStoreIndex.from_vector_store(
             vector_store,
-            storage_context=storage_context,
         )
-        
+
         # Create Query Engine
         self.query_engine = self.index.as_query_engine(
             similarity_top_k=3
         )
         print("LegalRAG initialized successfully!")
-        
+
     def query(self, user_question: str):
         """
         Query the RAG pipeline.
         """
         response = self.query_engine.query(user_question)
         return response
+
 
 if __name__ == "__main__":
     # Test

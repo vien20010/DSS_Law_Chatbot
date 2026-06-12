@@ -1,22 +1,282 @@
 [
     {
         "question": "Nghỉ phép năm được quy định cụ thể như thế nào đối với người làm công việc nặng nhọc, độc hại?",
-        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, người làm công việc nặng nhọc, độc hại, nguy hiểm được nghỉ hàng năm 14 ngày làm việc. Nếu làm việc ở vùng có phụ cấp khu vực từ 0,70 trở lên thì được nghỉ 16 ngày làm việc."
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, người làm công việc nặng nhọc, độc hại, nguy hiểm được nghỉ hàng năm 14 ngày làm việc. Nếu làm việc ở vùng có phụ cấp khu vực từ 0,70 trở lên thì được nghỉ 16 ngày làm việc.",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
     },
     {
         "question": "Mức phụ cấp thâm niên ưu đãi đối với cán bộ hoạt động cách mạng trước năm 1945 từ tháng 10 năm 1988 là bao nhiêu?",
-        "ground_truth": "Theo Quyết định số 276/CT, mức phụ cấp thâm niên ưu đãi đối với cán bộ hoạt động cách mạng trước năm 1945 từ tháng 10 năm 1988 được nâng từ 20 đồng/tháng lên 30 đồng/tháng."
+        "ground_truth": "Theo Quyết định số 276/CT, mức phụ cấp thâm niên ưu đãi đối với cán bộ hoạt động cách mạng trước năm 1945 từ tháng 10 năm 1988 được nâng từ 20 đồng/tháng lên 30 đồng/tháng.",
+        "relevant_docs": [
+            "276/CT"
+        ]
     },
     {
         "question": "Thân nhân liệt sĩ già yếu cô đơn không nơi nương tựa hàng tháng được hưởng mức sinh hoạt phí như thế nào?",
-        "ground_truth": "Theo Quyết định số 303-HĐBT, thân nhân liệt sĩ già yếu cô đơn không nơi nương tựa hàng tháng được hưởng mức sinh hoạt phí nuôi dưỡng tương ứng với giá trị 45kg gạo theo giá địa phương."
+        "ground_truth": "Theo Quyết định số 303-HĐBT, thân nhân liệt sĩ già yếu cô đơn không nơi nương tựa hàng tháng được hưởng mức sinh hoạt phí nuôi dưỡng tương ứng với giá trị 45kg gạo theo giá địa phương.",
+        "relevant_docs": [
+            "303-HĐBT"
+        ]
     },
     {
         "question": "Cách tính ngày nghỉ hàng năm được tăng thêm theo thâm niên làm việc là gì?",
-        "ground_truth": "Người lao động cứ có 5 năm làm việc cho một người sử dụng lao động hoặc một doanh nghiệp thì được tính nghỉ thêm 1 ngày làm việc được hưởng nguyên lương. (Dưới 5 năm: tiêu chuẩn; 5-10 năm: +1 ngày; 10-15 năm: +2 ngày...)"
+        "ground_truth": "Người lao động cứ có 5 năm làm việc cho một người sử dụng lao động hoặc một doanh nghiệp thì được tính nghỉ thêm 1 ngày làm việc được hưởng nguyên lương. (Dưới 5 năm: tiêu chuẩn; 5-10 năm: +1 ngày; 10-15 năm: +2 ngày...)",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
     },
     {
         "question": "Quý I năm 1992 Chính phủ đã dành bao nhiêu tiền để trợ cấp đột xuất cho công nhân viên chức và lực lượng vũ trang?",
-        "ground_truth": "Theo Điều 4 Quyết định 58-CT, Quý I năm 1992 đã dành khoản quỹ bằng 10 tỷ đồng để trợ cấp đột xuất đối với công nhân, viên chức, lực lượng vũ trang, người nghỉ hưu và một số đối tượng chính sách xã hội có nhiều khó khăn."
+        "ground_truth": "Theo Điều 4 Quyết định 58-CT, Quý I năm 1992 đã dành khoản quỹ bằng 10 tỷ đồng để trợ cấp đột xuất đối với công nhân, viên chức, lực lượng vũ trang, người nghỉ hưu và một số đối tượng chính sách xã hội có nhiều khó khăn.",
+        "relevant_docs": [
+            "58-CT"
+        ]
+    },
+    {
+        "question": "Thời gian nghỉ giữa ca được quy định như thế nào theo Thông tư 7/LĐTBXH-TT?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, thời gian nghỉ giữa ca được coi là thời giờ làm việc trong ca liên tục 8 giờ trong điều kiện bình thường hoặc làm việc 7 giờ, 6 giờ liên tục trong trường hợp được rút ngắn. Thời gian nghỉ cụ thể tuỳ thuộc vào tổ chức lao động của đơn vị, doanh nghiệp, không nhất thiết mọi người lao động phải nghỉ cùng một lúc giữa ca.",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
+    },
+    {
+        "question": "Số ngày nghỉ hàng năm đối với người lao động làm việc trong điều kiện lao động bình thường là bao nhiêu?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, người lao động làm việc trong điều kiện lao động bình thường được nghỉ hàng năm 12 ngày làm việc và hưởng nguyên lương.",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
+    },
+    {
+        "question": "Người lao động làm công việc đặc biệt nặng nhọc, độc hại, nguy hiểm được nghỉ hàng năm bao nhiêu ngày?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, người làm công việc đặc biệt nặng nhọc, độc hại, nguy hiểm được nghỉ hàng năm 16 ngày làm việc. Người làm công việc nặng nhọc, độc hại, nguy hiểm ở vùng có hệ số phụ cấp khu vực 0,70 trở lên cũng được nghỉ 16 ngày.",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
+    },
+    {
+        "question": "Người lao động có thời gian làm việc chưa đủ 12 tháng trong năm thì được tính ngày nghỉ hàng năm như thế nào?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, nếu người lao động chưa đủ 12 tháng làm việc trong năm, thì ngày nghỉ hàng năm được tính tương ứng với số tháng làm việc trong năm theo công thức: (Số ngày nghỉ tiêu chuẩn + Số ngày nghỉ tăng thêm theo thâm niên) x Số tháng đã làm việc trong năm / 12.",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
+    },
+    {
+        "question": "Trường hợp nào người lao động không được tính thời gian để hưởng chế độ nghỉ hàng năm?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, trong một năm làm việc, nếu người lao động có tổng thời gian nghỉ do tai nạn lao động, bệnh nghề nghiệp quá 6 tháng (144 ngày làm việc) hoặc nghỉ do ốm đau quá 3 tháng (72 ngày làm việc) thì thời gian đó không được tính để hưởng chế độ nghỉ hàng năm của năm ấy.",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
+    },
+    {
+        "question": "Quy định về thanh toán tiền tàu xe và tiền lương ngày đi đường cho người lao động ở vùng xa xôi hẻo lánh khi nghỉ hàng năm như thế nào?",
+        "ground_truth": "Theo Thông tư 7/LĐTBXH-TT, người làm việc ở những vùng xa xôi hẻo lánh (vùng núi cao, vùng sâu, hải đảo xa theo danh mục quy định) được người sử dụng lao động thanh toán tiền tàu, xe và tiền lương cho những ngày đi đường trong nước khi nghỉ hàng năm để đi thăm vợ hoặc chồng, con, bố mẹ (kể cả bên chồng hoặc bên vợ).",
+        "relevant_docs": [
+            "7/LĐTBXH-TT"
+        ]
+    },
+    {
+        "question": "Theo Thông tư 4-LĐTBXH/TT, những đối tượng nào thuộc phạm vi áp dụng hợp đồng lao động?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, đối tượng áp dụng hợp đồng lao động gồm: (a) Người lao động trong đơn vị kinh tế quốc doanh; (b) Người lao động làm công cho doanh nghiệp tư nhân, công ty, cá nhân và nhóm kinh doanh, hộ gia đình; (c) Người lao động trong cơ quan hành chính sự nghiệp không phải công chức Nhà nước; (d) Người lao động cho cơ quan Đảng, đoàn thể không phải cán bộ chuyên trách; (đ) Người lao động Việt Nam làm việc cho cơ quan, tổ chức, cá nhân nước ngoài tại Việt Nam.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Các loại hợp đồng lao động được quy định tại Thông tư 4-LĐTBXH/TT gồm những loại nào?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, có ba loại hợp đồng lao động: (a) Hợp đồng lao động với thời hạn không xác định - áp dụng cho công việc có tính chất lâu dài, thường xuyên; (b) Hợp đồng lao động với thời hạn xác định từ 1 đến 4 năm; (c) Hợp đồng lao động theo một công việc nhất định, theo mùa vụ có thời gian dưới 1 năm.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Hợp đồng lao động được giao kết bằng hình thức nào theo Thông tư 4-LĐTBXH/TT?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, hợp đồng lao động ký kết bằng văn bản phải theo đúng mẫu do Bộ Lao động - Thương binh và Xã hội phát hành. Hợp đồng giao kết bằng miệng nếu cần có người thứ ba chứng kiến thì do hai bên thoả thuận.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Theo Thông tư 4-LĐTBXH/TT, người lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp nào?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, người lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người sử dụng lao động không thực hiện chế độ ngừng việc: (a) Quá kỳ hạn trả lương mà không được nhận trợ cấp ngừng việc; (b) Sau khi nhận trợ cấp ngừng việc lần gần nhất, quá kỳ hạn trợ cấp lần sau mà không được tiếp tục trợ cấp ngừng việc. Khi đó người lao động vẫn được trợ cấp ngừng việc.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Mức đóng bảo hiểm xã hội đối với lao động ngoài quốc doanh theo Thông tư 4-LĐTBXH/TT là bao nhiêu?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, hàng tháng người sử dụng lao động nộp 15% tổng quỹ lương để bảo hiểm xã hội, trong đó 5% nộp vào quỹ bảo hiểm tại doanh nghiệp để chi các chế độ ốm đau, thai sản, tai nạn lao động và bệnh nghề nghiệp; 10% nộp vào quỹ bảo hiểm để chi trả chế độ hưu trí, mất sức lao động, tử tuất.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Quy định xử lý hợp đồng lao động vô hiệu theo Thông tư 4-LĐTBXH/TT như thế nào?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, khi hợp đồng lao động bị coi là vô hiệu toàn bộ hoặc từng phần thì bên gây ra thiệt hại phải bồi thường cho bên kia theo mức độ thiệt hại. Mức bồi thường do hai bên thoả thuận. Nếu không thoả thuận được thì đưa ra toà án xét xử.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Thời gian tập sự, thử việc có được tính vào thời gian làm việc để hưởng trợ cấp thôi việc không?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, thời gian thử việc và thời gian học nghề theo hình thức kèm cặp tại đơn vị được tính là thời gian làm việc với người sử dụng lao động để hưởng trợ cấp thôi việc.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Hội đồng hoà giải ở cơ sở được thành lập khi nào theo Thông tư 4-LĐTBXH/TT?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, Hội đồng hoà giải ở cơ sở được thành lập trong các cơ quan hành chính, sự nghiệp Nhà nước, doanh nghiệp, cơ quan Đảng, đoàn thể, tổ chức xã hội có sử dụng lao động từ 10 người trở lên. Mỗi bên cử ít nhất 2 thành viên. Đơn vị không thành lập Hội đồng hoà giải thì tranh chấp do Hội đồng trọng tài cấp tỉnh giải quyết.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Quy định về trợ cấp thêm 100.000 đồng/tháng cho cán bộ hoạt động cách mạng trước tháng 8 năm 1945 được nêu tại văn bản nào?",
+        "ground_truth": "Theo Điều 1 Quyết định 58-CT ngày 22/02/1992, hàng tháng trợ cấp thêm đảm bảo mức bình quân 100.000 đồng/người đối với cán bộ hoạt động cách mạng trước tháng 8 năm 1945. Bộ Lao động - Thương binh và Xã hội và Bộ Tài chính phối hợp với Ban Tổ chức Trung ương hướng dẫn mức cụ thể cho từng loại cán bộ.",
+        "relevant_docs": [
+            "58-CT"
+        ]
+    },
+    {
+        "question": "Người về hưu trước tháng 9 năm 1985 có mức lương hưu dưới 25.000 đồng/tháng được trợ cấp như thế nào theo Quyết định 58-CT?",
+        "ground_truth": "Theo Điều 2 Quyết định 58-CT, người về hưu trước tháng 9 năm 1985 có mức lương hưu dưới 25.000 đồng/tháng (theo Quyết định 203-HĐBT) được trợ cấp thêm cho đủ 25.000 đồng/tháng.",
+        "relevant_docs": [
+            "58-CT"
+        ]
+    },
+    {
+        "question": "Công nhân, viên chức thuộc Toà án nhân dân, Kiểm sát nhân dân, Thanh tra Nhà nước được trợ cấp thêm bao nhiêu tiền mỗi tháng theo Quyết định 58-CT?",
+        "ground_truth": "Theo Điều 3 Quyết định 58-CT, công nhân, viên chức thuộc Toà án nhân dân, Kiểm sát nhân dân, Thanh tra Nhà nước, Thanh tra tỉnh, thành phố, quận, huyện, Trọng tài kinh tế Nhà nước được trợ cấp thêm hàng tháng 30.000 đồng/người. Khi áp dụng mức trợ cấp này, các ngành này không được dùng nguồn thu từ chức năng của mình để trợ cấp hoặc thưởng thêm.",
+        "relevant_docs": [
+            "58-CT"
+        ]
+    },
+    {
+        "question": "Mức trợ cấp thêm 25% theo Quyết định 303-HĐBT áp dụng cho những đối tượng nào?",
+        "ground_truth": "Theo Điều 1 Quyết định 303-HĐBT, trợ cấp thêm 25% mức lương chức vụ (cấp bậc), mức trợ cấp hoặc sinh hoạt phí đã được tính lại theo Quyết định 203-HĐBT áp dụng cho công nhân viên chức hành chính sự nghiệp, lực lượng vũ trang và các đối tượng hưởng chính sách xã hội (trừ đối tượng trợ cấp tính theo định lượng lương thực và đối tượng tại mục 1 điều 2). Đối với hạ sĩ quan và chiến sĩ, khoản trợ cấp 25% chỉ tính trên phụ cấp quân hàm.",
+        "relevant_docs": [
+            "303-HĐBT"
+        ]
+    },
+    {
+        "question": "Theo Quyết định 303-HĐBT, thương binh đang hưởng 30% mức trợ cấp thương tật được điều chỉnh như thế nào?",
+        "ground_truth": "Theo Điều 2 Quyết định 303-HĐBT, thương binh đang hưởng 30% mức trợ cấp thương tật theo hạng quy định tại Điều 7 Nghị định 236-HĐBT ngày 18/9/1985, nay được hưởng 100% mức trợ cấp thương tật đó.",
+        "relevant_docs": [
+            "303-HĐBT"
+        ]
+    },
+    {
+        "question": "Thương binh và bệnh binh hạng 1 đặc biệt được trợ cấp thêm những gì theo Quyết định 303-HĐBT?",
+        "ground_truth": "Theo Điều 2 Quyết định 303-HĐBT, thương binh và bệnh binh hạng 1 đặc biệt (cụt hai chi trở lên, mù hai mắt, liệt cột sống, tâm thần nặng) hàng tháng được trợ cấp thêm một khoản tương ứng với giá trị 20 kg gạo theo giá địa phương.",
+        "relevant_docs": [
+            "303-HĐBT"
+        ]
+    },
+    {
+        "question": "Quý III và IV năm 1992, Chính phủ dành bao nhiêu tiền để trợ cấp cho các đối tượng có nhiều khó khăn về đời sống?",
+        "ground_truth": "Theo Điều 3 Quyết định 303-HĐBT, Quý III và IV năm 1992 dành 20 tỷ đồng để trợ cấp cho các đối tượng có nhiều khó khăn về đời sống. Ngoài ra, dành 5 tỷ đồng để trợ cấp cho một số đối tượng đã nghỉ hưu mà đời sống thực sự khó khăn (anh hùng lực lượng vũ trang, anh hùng lao động, nhà khoa học, nhà giáo, thầy thuốc và văn nghệ sĩ có nhiều công lao).",
+        "relevant_docs": [
+            "303-HĐBT"
+        ]
+    },
+    {
+        "question": "Chế độ thanh toán tiền tàu xe đi lại hàng năm của công nhân viên chức và quân nhân về hưu được thay thế bằng hình thức nào theo Quyết định 304-CT?",
+        "ground_truth": "Theo Điều 1 Quyết định 304-CT ngày 20/8/1992, hàng tháng trợ cấp 10% tiền lương hưu đã được tính lại theo Quyết định 203/HĐBT đối với công nhân, viên chức và quân nhân về hưu để thay thế chế độ thanh toán tiền tàu xe đi lại hàng năm. Quyết định có hiệu lực từ ngày 1/9/1992.",
+        "relevant_docs": [
+            "304-CT"
+        ]
+    },
+    {
+        "question": "Chỉ thị 60-CT ngày 24/02/1992 yêu cầu các Bộ, ngành, địa phương phối hợp với tổ chức nào để triển khai thực hiện Nghị định 133/HĐBT?",
+        "ground_truth": "Theo Chỉ thị 60-CT, các Bộ trưởng, Chủ nhiệm Uỷ ban Nhà nước, Thủ trưởng các cơ quan, Chủ tịch UBND các tỉnh, thành phố cần phối hợp với tổ chức Công đoàn triển khai thực hiện Luật Công đoàn và Nghị định 133-HĐBT của Hội đồng Bộ trưởng hướng dẫn thi hành Luật Công đoàn.",
+        "relevant_docs": [
+            "60-CT"
+        ]
+    },
+    {
+        "question": "Theo Chỉ thị 60-CT, cơ quan nào là cơ quan chủ trì trong việc theo dõi, tổng hợp thi hành Luật Công đoàn và Nghị định 133-HĐBT?",
+        "ground_truth": "Theo Chỉ thị 60-CT, theo sự thống nhất giữa Chủ tịch Hội đồng Bộ trưởng và Chủ tịch Tổng Liên đoàn Lao động Việt Nam, Tổng Liên đoàn Lao động Việt Nam là cơ quan chủ trì trong việc theo dõi, tổng hợp việc thi hành Luật Công đoàn và Nghị định 133-HĐBT hướng dẫn thi hành Luật Công đoàn.",
+        "relevant_docs": [
+            "60-CT"
+        ]
+    },
+    {
+        "question": "Vai trò của công đoàn trong việc tham gia quản lý Nhà nước được quy định như thế nào tại Chỉ thị 60-CT?",
+        "ground_truth": "Theo Chỉ thị 60-CT, các Bộ, ngành, địa phương cần phối hợp với tổ chức công đoàn xây dựng quy chế phối hợp nhằm thực hiện tốt các điều do Luật định, giải quyết những vấn đề liên quan đến quyền và trách nhiệm của công đoàn, đặc biệt là về vai trò của công đoàn trong việc tham gia quản lý Nhà nước, xây dựng và thực hiện nhiệm vụ chính trị của cơ quan, đơn vị và giải quyết lợi ích chính đáng của người lao động.",
+        "relevant_docs": [
+            "60-CT"
+        ]
+    },
+    {
+        "question": "Quyết định 195/HĐBT giao cho Bộ nào trách nhiệm thống nhất quản lý và tổ chức cung ứng hàng hoá - dịch vụ cho người Việt Nam đi lao động, công tác và học tập ở nước ngoài?",
+        "ground_truth": "Theo Quyết định 195/HĐBT ngày 26/12/1988, giao cho Bộ Nội thương trách nhiệm thống nhất quản lý và tổ chức cung ứng hàng hoá - dịch vụ cho người Việt Nam đi lao động, công tác và học tập ở nước ngoài, trước hết là ở các nước xã hội chủ nghĩa (gồm cả quá trình ra đi, đang ở nước ngoài và trở về nước).",
+        "relevant_docs": [
+            "195/HĐBT"
+        ]
+    },
+    {
+        "question": "Nội dung cung ứng hàng hoá - dịch vụ cho người Việt Nam đi lao động ở nước ngoài theo Quyết định 195/HĐBT gồm những gì?",
+        "ground_truth": "Theo Quyết định 195/HĐBT, nội dung cung ứng gồm: (1) Cung ứng hàng hoá cần thiết trước lúc ra đi; (2) Cung ứng hàng hoá cần thiết trong thời gian ở nước ngoài mà nước sở tại không có hoặc khan hiếm; (3) Nhận ngoại tệ do uỷ thác mua sắm, đóng gói và vận chuyển về nước theo địa chỉ yêu cầu; (4) Cung ứng hàng hoá, dụng cụ đồ nghề, nhà ở theo yêu cầu với phương thức thanh toán bằng ngoại tệ hoặc bằng hàng hoá, vật tư họ đem về.",
+        "relevant_docs": [
+            "195/HĐBT"
+        ]
+    },
+    {
+        "question": "Chỉ thị 20/2007/CT-TTg quy định những đối tượng nào được trả lương qua tài khoản?",
+        "ground_truth": "Theo Chỉ thị 20/2007/CT-TTg, các đối tượng được trả lương qua tài khoản gồm: (1) Cán bộ, công chức, viên chức thuộc cơ quan hành chính, đơn vị sự nghiệp, tổ chức chính trị, tổ chức chính trị - xã hội hưởng lương từ ngân sách nhà nước; (2) Sĩ quan, hạ sĩ quan, quân nhân chuyên nghiệp, công nhân quốc phòng, công nhân và lao động theo hợp đồng thuộc lực lượng vũ trang; (3) Các đối tượng khác hưởng lương từ ngân sách nhà nước.",
+        "relevant_docs": [
+            "20/2007/CT-TTg"
+        ]
+    },
+    {
+        "question": "Lộ trình thực hiện trả lương qua tài khoản theo Chỉ thị 20/2007/CT-TTg được quy định như thế nào?",
+        "ground_truth": "Theo Chỉ thị 20/2007/CT-TTg, lộ trình thực hiện: (a) Từ ngày 01/01/2008 triển khai tại các cơ quan trung ương và các cơ quan, đơn vị thuộc UBND các cấp tại Hà Nội, TP Hồ Chí Minh và một số tỉnh, thành phố, thị xã, khu chế xuất, khu công nghiệp; (b) Từ ngày 01/01/2009 mở rộng thực hiện trên phạm vi cả nước nơi các tổ chức cung ứng dịch vụ thanh toán có khả năng đáp ứng.",
+        "relevant_docs": [
+            "20/2007/CT-TTg"
+        ]
+    },
+    {
+        "question": "Quyết định 174/HĐBT ngày 15/11/1988 đặc cách công nhận chức vụ khoa học cho bao nhiêu cán bộ thuộc các bộ môn khoa học Mác - Lênin?",
+        "ground_truth": "Theo Quyết định 174/HĐBT, đặc cách công nhận chức vụ khoa học Giáo sư (Giáo sư cấp II) cho 14 cán bộ và Phó Giáo sư (Giáo sư cấp I) cho 87 cán bộ làm công tác giảng dạy đại học và nghiên cứu khoa học thuộc các bộ môn khoa học Mác - Lênin (gồm Triết học, Kinh tế chính trị, Lịch sử Đảng, Xây dựng Đảng).",
+        "relevant_docs": [
+            "174/HĐBT"
+        ]
+    },
+    {
+        "question": "Con liệt sĩ mồ côi cả cha mẹ được hưởng mức trợ cấp như thế nào theo Quyết định 303-HĐBT?",
+        "ground_truth": "Theo Điều 2 Quyết định 303-HĐBT, con liệt sĩ mồ côi cả cha mẹ hàng tháng được hưởng mức sinh hoạt phí nuôi dưỡng tương ứng với giá trị 45kg gạo theo giá địa phương (cùng mức với thân nhân liệt sĩ già yếu cô đơn không nơi nương tựa).",
+        "relevant_docs": [
+            "303-HĐBT"
+        ]
+    },
+    {
+        "question": "Theo Quyết định 58-CT, Quyết định này có hiệu lực thi hành từ ngày nào?",
+        "ground_truth": "Theo Điều 5 Quyết định 58-CT, Quyết định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 1992.",
+        "relevant_docs": [
+            "58-CT"
+        ]
+    },
+    {
+        "question": "Nguyên tắc hoạt động của tổ chức kinh doanh cung ứng hàng hoá và dịch vụ cho người Việt Nam ở nước ngoài theo Quyết định 195/HĐBT là gì?",
+        "ground_truth": "Theo Điều 3 Quyết định 195/HĐBT, tổ chức kinh doanh cung ứng hàng hoá và dịch vụ thuộc Bộ Nội thương hoạt động theo nguyên tắc hạch toán kinh tế, có thể liên doanh, liên kết với các tổ chức kinh tế khác ở trong nước và nước ngoài, được phép giao dịch với tổ chức nước ngoài, kể cả mở tài khoản ngoại tệ tại Ngân hàng nước ngoài để thực hiện nhiệm vụ được giao.",
+        "relevant_docs": [
+            "195/HĐBT"
+        ]
+    },
+    {
+        "question": "Quyền lợi của người làm hợp đồng lao động theo mùa vụ dưới 1 năm được quy định như thế nào tại Thông tư 4-LĐTBXH/TT?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, người làm hợp đồng theo mùa vụ dưới 1 năm được hưởng: tiền công do hai bên thoả thuận nhưng không thấp hơn mức lương tối thiểu cùng ngành nghề; bảo hiểm xã hội và trợ cấp khác tính bằng 30% lương cấp bậc công việc (gồm bảo hiểm xã hội 15%, nghỉ lễ nghỉ phép 5%, tiền tàu xe đi lại khi nghỉ phép 10%); ngoài ra còn được hưởng các chế độ bảo hộ lao động, tiền thưởng, bồi dưỡng ca ba, ăn giữa ca, phụ cấp làm đêm, làm thêm giờ.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
+    },
+    {
+        "question": "Quy định về thời gian liên tục không hoàn thành nhiệm vụ để chấm dứt hợp đồng lao động được xác định như thế nào?",
+        "ground_truth": "Theo Thông tư 4-LĐTBXH/TT, người lao động do lỗi bản thân liên tục không hoàn thành nhiệm vụ với thời gian: (a) Một tháng đối với hợp đồng theo công việc nhất định, theo mùa vụ có thời hạn từ 3 tháng đến dưới 1 năm; (b) Từ trên 1 tháng đến 2 tháng đối với hợp đồng có thời hạn từ 1 năm trở lên; (c) Từ trên 2 tháng đến 3 tháng đối với hợp đồng không xác định thời hạn.",
+        "relevant_docs": [
+            "4-LĐTBXH/TT"
+        ]
     }
 ]
