@@ -34,6 +34,8 @@ pip install -r requirements.txt
 Create a `.env` file in the root directory of the project and add your Google API Key:
 ```env
 GOOGLE_API_KEY=your_gemini_api_key_here
+OPENAI_LIKE_API_KEY=your_openailike_api_key_here
+LEGAL_AGENT="OpenAILike" # GoogleGenAI or OpenAILike
 ```
 
 ## 📚 Usage Instructions

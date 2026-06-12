@@ -125,19 +125,21 @@ class LegalAgent:
         future.result() # Wait for initialization to finish
 
     async def _init_async(self):
-        # Option A: use an OpenAI-compatible local gateway.
-        # api_base must be the API root, not the full /chat/completions endpoint.
-        llm = OpenAILike(
-            model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.5"),
-            api_base=os.getenv("OPENAI_LIKE_API_BASE", "http://localhost:20128/v1"),
-            api_key=os.getenv("OPENAI_LIKE_API_KEY", ""),
-            is_chat_model=True,
-            is_function_calling_model=False,
-            context_window=int(os.getenv("OPENAI_LIKE_CONTEXT_WINDOW", "128000")),
-        )
 
-        # Option B: use Gemini directly instead.
-        # llm = GoogleGenAI(model="gemini-3.1-flash-lite")
+        if os.getenv("LEGAL_AGENT", "OpenAILike") == "GoogleGenAI":
+            # Option A: use Gemini directly instead.
+            llm = GoogleGenAI(model="gemini-3.1-flash-lite")
+        else:
+            # Option B: use an OpenAI-compatible local gateway.
+            llm = OpenAILike(
+                model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.5"),
+                api_base=os.getenv("OPENAI_LIKE_API_BASE", "http://localhost:20128/v1"),
+                api_key=os.getenv("OPENAI_LIKE_API_KEY", ""),
+                is_chat_model=True,
+                is_function_calling_model=False,
+                context_window=int(os.getenv("OPENAI_LIKE_CONTEXT_WINDOW", "128000")),
+            )
+
         
         system_prompt = (
             "Bạn là trợ lý AI chuyên gia hỗ trợ ra quyết định về Luật Lao động Việt Nam.\n"
