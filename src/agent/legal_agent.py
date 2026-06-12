@@ -22,7 +22,7 @@ from ddgs import DDGS
 from llama_index.core.tools import QueryEngineTool, ToolMetadata, FunctionTool
 from llama_index.core.agent.workflow import ReActAgent
 from llama_index.llms.google_genai import GoogleGenAI
-from llama_index.core import Settings
+from llama_index.llms.openai_like import OpenAILike
 from llama_index.core.workflow import Context
 
 # Add workspace root to python path to import LegalRAG
@@ -125,8 +125,19 @@ class LegalAgent:
         future.result() # Wait for initialization to finish
 
     async def _init_async(self):
-        # We use gemini-3.1-flash-lite as the orchestrator to avoid 503 errors and keep it free-tier friendly.
-        llm = GoogleGenAI(model="gemini-3.1-flash-lite")
+        # Option A: use an OpenAI-compatible local gateway.
+        # api_base must be the API root, not the full /chat/completions endpoint.
+        llm = OpenAILike(
+            model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.5"),
+            api_base=os.getenv("OPENAI_LIKE_API_BASE", "http://localhost:20128/v1"),
+            api_key=os.getenv("OPENAI_LIKE_API_KEY", "sk-9aaec82d081f1b42-4ok1e1-f7639bac"),
+            is_chat_model=True,
+            is_function_calling_model=False,
+            context_window=int(os.getenv("OPENAI_LIKE_CONTEXT_WINDOW", "128000")),
+        )
+
+        # Option B: use Gemini directly instead.
+        # llm = GoogleGenAI(model="gemini-3.1-flash-lite")
         
         system_prompt = (
             "Bạn là trợ lý AI chuyên gia hỗ trợ ra quyết định về Luật Lao động Việt Nam.\n"
