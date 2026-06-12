@@ -130,7 +130,7 @@ class LegalAgent:
         llm = OpenAILike(
             model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.5"),
             api_base=os.getenv("OPENAI_LIKE_API_BASE", "http://localhost:20128/v1"),
-            api_key=os.getenv("OPENAI_LIKE_API_KEY", "sk-9aaec82d081f1b42-4ok1e1-f7639bac"),
+            api_key=os.getenv("OPENAI_LIKE_API_KEY", ""),
             is_chat_model=True,
             is_function_calling_model=False,
             context_window=int(os.getenv("OPENAI_LIKE_CONTEXT_WINDOW", "128000")),
