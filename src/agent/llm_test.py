@@ -8,7 +8,7 @@ load_dotenv()
 
 def test_llm():
     try:
-        if os.getenv("LEGAL_AGENT", "OpenAILike") == "GoogleGenAI":
+        if os.getenv("LEGAL_AGENT", "GoogleGenAI") == "GoogleGenAI":
             # Option A: use GoogleGenAI.
             llm = GoogleGenAI(model="gemini-3.1-flash-lite")
         else:

@@ -126,7 +126,7 @@ class LegalAgent:
 
     async def _init_async(self):
 
-        if os.getenv("LEGAL_AGENT", "OpenAILike") == "GoogleGenAI":
+        if os.getenv("LEGAL_AGENT", "GoogleGenAI") == "GoogleGenAI":
             # Option A: use Gemini directly instead.
             llm = GoogleGenAI(model="gemini-3.1-flash-lite")
         else:
