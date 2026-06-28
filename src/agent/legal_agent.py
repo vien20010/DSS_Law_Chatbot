@@ -90,7 +90,6 @@ def scrape_web_page(url: str) -> str:
         return f"Lỗi khi tải trang web {url}: {e}"
 
 import threading
-import concurrent.futures
 
 class LegalAgent:
     def __init__(self):
@@ -132,7 +131,7 @@ class LegalAgent:
         else:
             # Option B: use an OpenAI-compatible local gateway.
             llm = OpenAILike(
-                model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.5"),
+                model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.4-mini"),
                 api_base=os.getenv("OPENAI_LIKE_API_BASE", "http://localhost:20128/v1"),
                 api_key=os.getenv("OPENAI_LIKE_API_KEY", ""),
                 is_chat_model=True,

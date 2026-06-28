@@ -6,6 +6,7 @@ from llama_index.core import VectorStoreIndex, StorageContext
 from llama_index.vector_stores.chroma import ChromaVectorStore
 from llama_index.embeddings.google_genai import GoogleGenAIEmbedding
 from llama_index.llms.google_genai import GoogleGenAI
+from llama_index.llms.openai_like import OpenAILike
 from llama_index.core import Settings
 
 # Load environment variables
@@ -16,8 +17,20 @@ class LegalRAG:
         print("Initializing LegalRAG...")
         
         # Configure global settings
-        # We use gemini-3.1-flash-lite as a fast, reliable free-tier model to avoid 404/503 errors
-        llm = GoogleGenAI(model="gemini-3.1-flash-lite")
+        if os.getenv("LEGAL_AGENT", "GoogleGenAI") == "GoogleGenAI":
+            # Option A: use Gemini directly instead.
+            llm = GoogleGenAI(model="gemini-3.1-flash-lite")
+        else:
+            # Option B: use an OpenAI-compatible local gateway.
+            llm = OpenAILike(
+                model=os.getenv("OPENAI_LIKE_MODEL", "cx/gpt-5.4-mini"),
+                api_base=os.getenv("OPENAI_LIKE_API_BASE", "http://localhost:20128/v1"),
+                api_key=os.getenv("OPENAI_LIKE_API_KEY", ""),
+                is_chat_model=True,
+                is_function_calling_model=False,
+                context_window=int(os.getenv("OPENAI_LIKE_CONTEXT_WINDOW", "128000")),
+            )
+
         # We use gemini-embedding-001 for retrieval
         embed_model = GoogleGenAIEmbedding(model_name="gemini-embedding-001")
         
