@@ -23,7 +23,7 @@ load_dotenv()
 
 
 class LegalRAG:
-    def __init__(self):
+    def __init__(self, db_path: str | None = None, collection_name: str | None = None):
         print("Initializing LegalRAG...")
 
         # Configure global settings
@@ -35,14 +35,17 @@ class LegalRAG:
         Settings.llm = llm
         Settings.embed_model = embed_model
 
-        # Load ChromaDB
-        db_path = "./vector_db"
+        # Load ChromaDB — overridable via args or env so eval can point at a
+        # different corpus (e.g. the modern labor-law set) without touching the app.
+        db_path = db_path or os.getenv("LEGAL_RAG_DB_PATH", "./vector_db")
+        collection_name = collection_name or os.getenv(
+            "LEGAL_RAG_COLLECTION", "vietnamese_labor_law")
         if not os.path.exists(db_path):
             raise FileNotFoundError(
                 f"Vector DB not found at {db_path}. Please run ingest_data.py first.")
 
         db = chromadb.PersistentClient(path=db_path)
-        chroma_collection = db.get_collection("vietnamese_labor_law")
+        chroma_collection = db.get_collection(collection_name)
 
         # Set up VectorStoreIndex
         vector_store = ChromaVectorStore(chroma_collection=chroma_collection)

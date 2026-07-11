@@ -18,6 +18,7 @@ def main():
 
     # Resume from checkpoint if exists
     start_idx = 0
+    results = []
     if os.path.exists("data/baseline_answers.csv"):
         existing_df = pd.read_csv("data/baseline_answers.csv")
         start_idx = len(existing_df)
